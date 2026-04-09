@@ -1,0 +1,33 @@
+﻿..FF..F                                                                  [100%]
+================================== FAILURES ===================================
+________________ ProjectTests.test_create_project_investisseur ________________
+apps\projects\tests\test_views.py:39: in test_create_project_investisseur
+    self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+E   AssertionError: 201 != 403
+__________________ ProjectTests.test_create_project_porteur ___________________
+apps\projects\tests\test_views.py:34: in test_create_project_porteur
+    self.assertEqual(response.data['status'], 'DRAFT')
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'status'
+__________________ ProjectTests.test_submit_project_complete __________________
+apps\projects\tests\test_views.py:49: in test_submit_project_complete
+    project_id = resp.data['id']
+                 ^^^^^^^^^^^^^^^
+E   KeyError: 'id'
+============================== warnings summary ===============================
+apps/projects/tests/test_views.py::ProjectTests::test_admin_approve_project
+apps/projects/tests/test_views.py::ProjectTests::test_admin_reject_project
+apps/projects/tests/test_views.py::ProjectTests::test_create_project_investisseur
+apps/projects/tests/test_views.py::ProjectTests::test_create_project_porteur
+apps/projects/tests/test_views.py::ProjectTests::test_create_project_unauthenticated
+apps/projects/tests/test_views.py::ProjectTests::test_public_list_only_approved
+apps/projects/tests/test_views.py::ProjectTests::test_submit_project_complete
+  D:\Nexora\backend\venv\Lib\site-packages\django\core\handlers\base.py:61: UserWarning: No directory at: D:\Nexora\backend\staticfiles\
+    mw_instance = middleware(adapted_handler)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED apps/projects/tests/test_views.py::ProjectTests::test_create_project_investisseur
+FAILED apps/projects/tests/test_views.py::ProjectTests::test_create_project_porteur
+FAILED apps/projects/tests/test_views.py::ProjectTests::test_submit_project_complete
+3 failed, 4 passed, 7 warnings in 22.18s

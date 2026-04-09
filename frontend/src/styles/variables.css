@@ -1,0 +1,123 @@
+/* ═══════════════════════════════════════════════════════════
+   NEXORA — Design System Variables
+   Mode sombre par défaut
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Couleurs Principales ─────────────────────────────── */
+  --color-primary: #1A6EFA;
+  --color-primary-hover: #1558CC;
+  --color-primary-glow: rgba(26, 110, 250, 0.25);
+  --color-secondary: #00C896;
+  --color-secondary-hover: #00A87E;
+  --color-accent: #7C3AED;
+  --color-accent-hover: #6D28D9;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-danger-hover: #DC2626;
+  --color-success: #10B981;
+
+  /* ── Fonds (Mode Sombre par défaut) ──────────────────── */
+  --bg-primary: #050D1A;
+  --bg-secondary: #0D1B30;
+  --bg-card: #0D1B30;
+  --bg-card-hover: #132240;
+  --bg-input: #0A1628;
+  --bg-overlay: rgba(5, 13, 26, 0.85);
+  --bg-glass: rgba(13, 27, 48, 0.6);
+
+  /* ── Textes ───────────────────────────────────────────── */
+  --text-primary: #F0F4FF;
+  --text-secondary: #8B9EC8;
+  --text-muted: #4A5A7A;
+  --text-on-primary: #FFFFFF;
+
+  /* ── Bordures ─────────────────────────────────────────── */
+  --border-default: rgba(139, 158, 200, 0.12);
+  --border-focus: rgba(26, 110, 250, 0.5);
+  --border-card: rgba(139, 158, 200, 0.08);
+  --border-error: rgba(239, 68, 68, 0.6);
+  --border-success: rgba(16, 185, 129, 0.5);
+
+  /* ── Ombres ───────────────────────────────────────────── */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 16px 60px rgba(0, 0, 0, 0.6);
+  --shadow-primary: 0 4px 20px rgba(26, 110, 250, 0.3);
+  --shadow-secondary: 0 4px 20px rgba(0, 200, 150, 0.25);
+  --shadow-accent: 0 4px 20px rgba(124, 58, 237, 0.3);
+
+  /* ── Rayons ───────────────────────────────────────────── */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* ── Espacement ───────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ── Transitions ──────────────────────────────────────── */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-spring: 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Typographie ──────────────────────────────────────── */
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.25rem;     /* 36px */
+  --text-5xl: 3rem;        /* 48px */
+  --text-6xl: 3.75rem;     /* 60px */
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* ── Z-index ──────────────────────────────────────────── */
+  --z-base: 0;
+  --z-dropdown: 50;
+  --z-sidebar: 90;
+  --z-navbar: 100;
+  --z-modal-backdrop: 190;
+  --z-modal: 200;
+  --z-toast: 300;
+  --z-tooltip: 400;
+
+  /* ── Layout ───────────────────────────────────────────── */
+  --container-max: 1280px;
+  --container-padding: var(--space-6);
+  --sidebar-width: 260px;
+  --navbar-height: 68px;
+
+  /* ── Gradients ────────────────────────────────────────── */
+  --gradient-primary: linear-gradient(135deg, #1A6EFA 0%, #7C3AED 100%);
+  --gradient-secondary: linear-gradient(135deg, #00C896 0%, #1A6EFA 100%);
+  --gradient-dark: linear-gradient(180deg, #0D1B30 0%, #050D1A 100%);
+  --gradient-card: linear-gradient(145deg, rgba(13, 27, 48, 0.9) 0%, rgba(5, 13, 26, 0.95) 100%);
+  --gradient-hero: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26, 110, 250, 0.15) 0%, transparent 70%);
+}

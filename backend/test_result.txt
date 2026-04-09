@@ -1,0 +1,574 @@
+﻿============================= test session starts =============================
+collecting ... collected 1 item
+
+apps/authentication/tests/test_views.py::AuthenticationTests::test_register_success ERROR [100%]
+
+=================================== ERRORS ====================================
+_________ ERROR at setup of AuthenticationTests.test_register_success _________
+
+request = <SubRequest '_django_setup_unittest' for <TestCaseFunction test_register_success>>
+django_db_blocker = <pytest_django.plugin.DjangoDbBlocker object at 0x00000180C6A07E60>
+
+    @pytest.fixture(autouse=True, scope="class")
+    def _django_setup_unittest(
+        request: pytest.FixtureRequest,
+        django_db_blocker: DjangoDbBlocker,
+    ) -> Generator[None, None, None]:
+        """Setup a django unittest, internal to pytest-django."""
+        if not django_settings_is_configured() or not is_django_unittest(request):
+            yield
+            return
+    
+        # Fix/patch pytest.
+        # Before pytest 5.4: https://github.com/pytest-dev/pytest/issues/5991
+        # After pytest 5.4: https://github.com/pytest-dev/pytest-django/issues/824
+        from _pytest.unittest import TestCaseFunction
+    
+        original_runtest = TestCaseFunction.runtest
+    
+        def non_debugging_runtest(self) -> None:  # noqa: ANN001
+            self._testcase(result=self)
+    
+        from django.test import SimpleTestCase
+    
+        assert issubclass(request.cls, SimpleTestCase)  # Guarded by 'is_django_unittest'
+        try:
+            TestCaseFunction.runtest = non_debugging_runtest  # type: ignore[method-assign]
+    
+            # Don't set up the DB if the unittest does not require DB.
+            # The `databases` propery seems like the best indicator for that.
+            if request.cls.databases:
+>               request.getfixturevalue("django_db_setup")
+
+venv\Lib\site-packages\pytest_django\plugin.py:598: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+request = <SubRequest 'django_db_setup' for <TestCaseFunction test_register_success>>
+django_test_environment = None
+django_db_blocker = <pytest_django.plugin.DjangoDbBlocker object at 0x00000180C6A07E60>
+django_db_use_migrations = True, django_db_keepdb = False
+django_db_createdb = False, django_db_modify_db_settings = None
+
+    @pytest.fixture(scope="session")
+    def django_db_setup(
+        request: pytest.FixtureRequest,
+        django_test_environment: None,  # noqa: ARG001
+        django_db_blocker: DjangoDbBlocker,
+        django_db_use_migrations: bool,
+        django_db_keepdb: bool,
+        django_db_createdb: bool,
+        django_db_modify_db_settings: None,  # noqa: ARG001
+    ) -> Generator[None, None, None]:
+        """Top level fixture to ensure test databases are available"""
+        from django.test.utils import setup_databases, teardown_databases
+    
+        setup_databases_args = {}
+    
+        if not django_db_use_migrations:
+            _disable_migrations()
+    
+        if django_db_keepdb and not django_db_createdb:
+            setup_databases_args["keepdb"] = True
+    
+        aliases, serialized_aliases = _get_databases_for_setup(request.session.items)
+    
+        with django_db_blocker.unblock():
+>           db_cfg = setup_databases(
+                verbosity=request.config.option.verbose,
+                interactive=False,
+                aliases=aliases,
+                serialized_aliases=serialized_aliases,
+                **setup_databases_args,
+            )
+
+venv\Lib\site-packages\pytest_django\fixtures.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+verbosity = 1, interactive = False
+time_keeper = <django.test.utils.NullTimeKeeper object at 0x00000180C91CEA80>
+keepdb = False, debug_sql = False, parallel = 0, aliases = ['default']
+serialized_aliases = set(), kwargs = {}
+test_databases = {('localhost', 5432, 'django.db.backends.postgresql', 'test_nexora_db'): ('nexora_db', ['default'])}
+
+    def setup_databases(
+        verbosity,
+        interactive,
+        *,
+        time_keeper=None,
+        keepdb=False,
+        debug_sql=False,
+        parallel=0,
+        aliases=None,
+        serialized_aliases=None,
+        **kwargs,
+    ):
+        """Create the test databases."""
+        if time_keeper is None:
+            time_keeper = NullTimeKeeper()
+    
+        test_databases, mirrored_aliases = get_unique_databases_and_mirrors(aliases)
+    
+        old_names = []
+        serialize_connections = []
+    
+        for db_name, aliases in test_databases.values():
+            first_alias = None
+            for alias in aliases:
+                connection = connections[alias]
+                old_names.append((connection, db_name, first_alias is None))
+    
+                # Actually create the database for the first connection
+                if first_alias is None:
+                    first_alias = alias
+                    with time_keeper.timed("  Creating '%s'" % alias):
+>                       connection.creation.create_test_db(
+                            verbosity=verbosity,
+                            autoclobber=not interactive,
+                            keepdb=keepdb,
+                            serialize=False,
+                        )
+
+venv\Lib\site-packages\django\test\utils.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <django.db.backends.postgresql.creation.DatabaseCreation object at 0x00000180C7A577A0>
+verbosity = 1, autoclobber = True, serialize = False, keepdb = False
+
+    def create_test_db(
+        self, verbosity=1, autoclobber=False, serialize=True, keepdb=False
+    ):
+        """
+        Create a test database, prompting the user for confirmation if the
+        database already exists. Return the name of the test database created.
+        """
+        # Don't import django.core.management if it isn't needed.
+        from django.core.management import call_command
+    
+        test_database_name = self._get_test_db_name()
+    
+        if verbosity >= 1:
+            action = "Creating"
+            if keepdb:
+                action = "Using existing"
+    
+            self.log(
+                "%s test database for alias %s..."
+                % (
+                    action,
+                    self._get_database_display_str(verbosity, test_database_name),
+                )
+            )
+    
+        # We could skip this call if keepdb is True, but we instead
+        # give it the keepdb param. This is to handle the case
+        # where the test DB doesn't exist, in which case we need to
+        # create it, then just not destroy it. If we instead skip
+        # this, we will get an exception.
+>       self._create_test_db(verbosity, autoclobber, keepdb)
+
+venv\Lib\site-packages\django\db\backends\base\creation.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <django.db.backends.postgresql.creation.DatabaseCreation object at 0x00000180C7A577A0>
+verbosity = 1, autoclobber = True, keepdb = False
+
+    def _create_test_db(self, verbosity, autoclobber, keepdb=False):
+        """
+        Internal implementation - create the test db tables.
+        """
+        test_database_name = self._get_test_db_name()
+        test_db_params = {
+            "dbname": self.connection.ops.quote_name(test_database_name),
+            "suffix": self.sql_table_creation_suffix(),
+        }
+        # Create the test database and connect to it.
+>       with self._nodb_cursor() as cursor:
+             ^^^^^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\django\db\backends\base\creation.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <contextlib._GeneratorContextManager object at 0x00000180C8F9AF00>
+
+    def __enter__(self):
+        # do not keep args and kwds alive unnecessarily
+        # they are only needed for recreation, which is not possible anymore
+        del self.args, self.kwds, self.func
+        try:
+>           return next(self.gen)
+                   ^^^^^^^^^^^^^^
+
+C:\Users\Moi\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <DatabaseWrapper vendor='postgresql' alias='default'>
+
+    @contextmanager
+    def _nodb_cursor(self):
+        cursor = None
+        try:
+>           with super()._nodb_cursor() as cursor:
+                 ^^^^^^^^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\django\db\backends\postgresql\base.py:507: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <contextlib._GeneratorContextManager object at 0x00000180C91CEC60>
+
+    def __enter__(self):
+        # do not keep args and kwds alive unnecessarily
+        # they are only needed for recreation, which is not possible anymore
+        del self.args, self.kwds, self.func
+        try:
+>           return next(self.gen)
+                   ^^^^^^^^^^^^^^
+
+C:\Users\Moi\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <DatabaseWrapper vendor='postgresql' alias='default'>
+
+    @contextmanager
+    def _nodb_cursor(self):
+        """
+        Return a cursor from an alternative connection to be used when there is
+        no need to access the main database, specifically for test db
+        creation/deletion. This also prevents the production database from
+        being exposed to potential child threads while (or after) the test
+        database is destroyed. Refs #10868, #17786, #16969.
+        """
+        conn = self.__class__({**self.settings_dict, "NAME": None}, alias=NO_DB_ALIAS)
+        try:
+>           with conn.cursor() as cursor:
+                 ^^^^^^^^^^^^^
+
+venv\Lib\site-packages\django\db\backends\base\base.py:712: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (<DatabaseWrapper vendor='postgresql' alias='__no_db__'>,), kwargs = {}
+
+    @wraps(func)
+    def inner(*args, **kwargs):
+        # Detect a running event loop in this thread.
+        try:
+            get_running_loop()
+        except RuntimeError:
+            pass
+        else:
+            if not os.environ.get("DJANGO_ALLOW_ASYNC_UNSAFE"):
+                raise SynchronousOnlyOperation(message)
+        # Pass onward.
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\django\utils\asyncio.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <DatabaseWrapper vendor='postgresql' alias='__no_db__'>
+
+    @async_unsafe
+    def cursor(self):
+        """Create a cursor, opening a connection if necessary."""
+>       return self._cursor()
+               ^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\django\db\backends\base\base.py:320: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <DatabaseWrapper vendor='postgresql' alias='__no_db__'>, name = None
+
+    def _cursor(self, name=None):
+        self.close_if_health_check_failed()
+>       self.ensure_connection()
+
+venv\Lib\site-packages\django\db\backends\base\base.py:296: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (<DatabaseWrapper vendor='postgresql' alias='__no_db__'>,), kwargs = {}
+
+    @wraps(func)
+    def inner(*args, **kwargs):
+        # Detect a running event loop in this thread.
+        try:
+            get_running_loop()
+        except RuntimeError:
+            pass
+        else:
+            if not os.environ.get("DJANGO_ALLOW_ASYNC_UNSAFE"):
+                raise SynchronousOnlyOperation(message)
+        # Pass onward.
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\django\utils\asyncio.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <DatabaseWrapper vendor='postgresql' alias='__no_db__'>
+
+    @async_unsafe
+    def ensure_connection(self):
+        """Guarantee that a connection to the database is established."""
+        if self.connection is None:
+            if self.in_atomic_block and self.closed_in_transaction:
+                raise ProgrammingError(
+                    "Cannot open a new connection in an atomic block."
+                )
+            with self.wrap_database_errors:
+>               self.connect()
+
+venv\Lib\site-packages\django\db\backends\base\base.py:279: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (<DatabaseWrapper vendor='postgresql' alias='__no_db__'>,), kwargs = {}
+
+    @wraps(func)
+    def inner(*args, **kwargs):
+        # Detect a running event loop in this thread.
+        try:
+            get_running_loop()
+        except RuntimeError:
+            pass
+        else:
+            if not os.environ.get("DJANGO_ALLOW_ASYNC_UNSAFE"):
+                raise SynchronousOnlyOperation(message)
+        # Pass onward.
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\django\utils\asyncio.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <DatabaseWrapper vendor='postgresql' alias='__no_db__'>
+
+    @async_unsafe
+    def connect(self):
+        """Connect to the database. Assume that the connection is closed."""
+        # Check for invalid configurations.
+        self.check_settings()
+        # In case the previous connection was closed while in an atomic block
+        self.in_atomic_block = False
+        self.savepoint_ids = []
+        self.atomic_blocks = []
+        self.needs_rollback = False
+        # Reset parameters defining when to close/health-check the connection.
+        self.health_check_enabled = self.settings_dict["CONN_HEALTH_CHECKS"]
+        max_age = self.settings_dict["CONN_MAX_AGE"]
+        self.close_at = None if max_age is None else time.monotonic() + max_age
+        self.closed_in_transaction = False
+        self.errors_occurred = False
+        # New connections are healthy.
+        self.health_check_done = True
+        # Establish the connection
+        conn_params = self.get_connection_params()
+>       self.connection = self.get_new_connection(conn_params)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\django\db\backends\base\base.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+args = (<DatabaseWrapper vendor='postgresql' alias='__no_db__'>, {'client_encoding': 'UTF8', 'cursor_factory': <class 'psycopg2.extensions.cursor'>, 'dbname': 'postgres', 'host': 'localhost', ...})
+kwargs = {}
+
+    @wraps(func)
+    def inner(*args, **kwargs):
+        # Detect a running event loop in this thread.
+        try:
+            get_running_loop()
+        except RuntimeError:
+            pass
+        else:
+            if not os.environ.get("DJANGO_ALLOW_ASYNC_UNSAFE"):
+                raise SynchronousOnlyOperation(message)
+        # Pass onward.
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\django\utils\asyncio.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <DatabaseWrapper vendor='postgresql' alias='__no_db__'>
+conn_params = {'client_encoding': 'UTF8', 'cursor_factory': <class 'psycopg2.extensions.cursor'>, 'dbname': 'postgres', 'host': 'localhost', ...}
+
+    @async_unsafe
+    def get_new_connection(self, conn_params):
+        # self.isolation_level must be set:
+        # - after connecting to the database in order to obtain the database's
+        #   default when no value is explicitly specified in options.
+        # - before calling _set_autocommit() because if autocommit is on, that
+        #   will set connection.isolation_level to ISOLATION_LEVEL_AUTOCOMMIT.
+        options = self.settings_dict["OPTIONS"]
+        set_isolation_level = False
+        try:
+            isolation_level_value = options["isolation_level"]
+        except KeyError:
+            self.isolation_level = IsolationLevel.READ_COMMITTED
+        else:
+            # Set the isolation level to the value from OPTIONS.
+            try:
+                self.isolation_level = IsolationLevel(isolation_level_value)
+                set_isolation_level = True
+            except ValueError:
+                raise ImproperlyConfigured(
+                    f"Invalid transaction isolation level {isolation_level_value} "
+                    f"specified. Use one of the psycopg.IsolationLevel values."
+                )
+        if self.pool:
+            # If nothing else has opened the pool, open it now.
+            self.pool.open()
+            connection = self.pool.getconn()
+        else:
+>           connection = self.Database.connect(**conn_params)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\django\db\backends\postgresql\base.py:332: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+dsn = 'dbname=postgres client_encoding=UTF8 user=nexora_user password=nexora_password host=localhost port=5432'
+connection_factory = None, cursor_factory = <class 'psycopg2.extensions.cursor'>
+kwargs = {'client_encoding': 'UTF8', 'dbname': 'postgres', 'host': 'localhost', 'password': 'nexora_password', ...}
+kwasync = {}
+
+    def connect(dsn=None, connection_factory=None, cursor_factory=None, **kwargs):
+        """
+        Create a new database connection.
+    
+        The connection parameters can be specified as a string:
+    
+            conn = psycopg2.connect("dbname=test user=postgres password=secret")
+    
+        or using a set of keyword arguments:
+    
+            conn = psycopg2.connect(database="test", user="postgres", password="secret")
+    
+        Or as a mix of both. The basic connection parameters are:
+    
+        - *dbname*: the database name
+        - *database*: the database name (only as keyword argument)
+        - *user*: user name used to authenticate
+        - *password*: password used to authenticate
+        - *host*: database host address (defaults to UNIX socket if not provided)
+        - *port*: connection port number (defaults to 5432 if not provided)
+    
+        Using the *connection_factory* parameter a different class or connections
+        factory can be specified. It should be a callable object taking a dsn
+        argument.
+    
+        Using the *cursor_factory* parameter, a new default cursor factory will be
+        used by cursor().
+    
+        Using *async*=True an asynchronous connection will be created. *async_* is
+        a valid alias (for Python versions where ``async`` is a keyword).
+    
+        Any other keyword parameter will be passed to the underlying client
+        library: the list of supported parameters depends on the library version.
+    
+        """
+        kwasync = {}
+        if 'async' in kwargs:
+            kwasync['async'] = kwargs.pop('async')
+        if 'async_' in kwargs:
+            kwasync['async_'] = kwargs.pop('async_')
+    
+        dsn = _ext.make_dsn(dsn, **kwargs)
+>       conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 103: invalid continuation byte
+
+venv\Lib\site-packages\psycopg2\__init__.py:135: UnicodeDecodeError
+---------------------------- Captured stderr setup ----------------------------
+[DEBUG] 2026-04-03 17:18:39,000 factory Looking for locale `en_US` in provider `faker.providers.address`.
+[DEBUG] 2026-04-03 17:18:39,005 factory Provider `faker.providers.address` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,008 factory Looking for locale `en_US` in provider `faker.providers.automotive`.
+[DEBUG] 2026-04-03 17:18:39,011 factory Provider `faker.providers.automotive` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,012 factory Looking for locale `en_US` in provider `faker.providers.bank`.
+[DEBUG] 2026-04-03 17:18:39,016 factory Specified locale `en_US` is not available for provider `faker.providers.bank`. Locale reset to `en_GB` for this provider.
+[DEBUG] 2026-04-03 17:18:39,022 factory Looking for locale `en_US` in provider `faker.providers.barcode`.
+[DEBUG] 2026-04-03 17:18:39,023 factory Provider `faker.providers.barcode` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,025 factory Looking for locale `en_US` in provider `faker.providers.color`.
+[DEBUG] 2026-04-03 17:18:39,027 factory Provider `faker.providers.color` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,028 factory Looking for locale `en_US` in provider `faker.providers.company`.
+[DEBUG] 2026-04-03 17:18:39,032 factory Provider `faker.providers.company` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,033 factory Looking for locale `en_US` in provider `faker.providers.credit_card`.
+[DEBUG] 2026-04-03 17:18:39,034 factory Provider `faker.providers.credit_card` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,036 factory Looking for locale `en_US` in provider `faker.providers.currency`.
+[DEBUG] 2026-04-03 17:18:39,038 factory Provider `faker.providers.currency` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,039 factory Looking for locale `en_US` in provider `faker.providers.date_time`.
+[DEBUG] 2026-04-03 17:18:39,042 factory Provider `faker.providers.date_time` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,043 factory Provider `faker.providers.doi` does not feature localization. Specified locale `en_US` is not used for this provider.
+[DEBUG] 2026-04-03 17:18:39,043 factory Provider `faker.providers.emoji` does not feature localization. Specified locale `en_US` is not used for this provider.
+[DEBUG] 2026-04-03 17:18:39,043 factory Provider `faker.providers.file` does not feature localization. Specified locale `en_US` is not used for this provider.
+[DEBUG] 2026-04-03 17:18:39,043 factory Looking for locale `en_US` in provider `faker.providers.geo`.
+[DEBUG] 2026-04-03 17:18:39,045 factory Provider `faker.providers.geo` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,046 factory Looking for locale `en_US` in provider `faker.providers.internet`.
+[DEBUG] 2026-04-03 17:18:39,049 factory Provider `faker.providers.internet` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,051 factory Looking for locale `en_US` in provider `faker.providers.isbn`.
+[DEBUG] 2026-04-03 17:18:39,052 factory Provider `faker.providers.isbn` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,052 factory Looking for locale `en_US` in provider `faker.providers.job`.
+[DEBUG] 2026-04-03 17:18:39,056 factory Provider `faker.providers.job` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,057 factory Looking for locale `en_US` in provider `faker.providers.lorem`.
+[DEBUG] 2026-04-03 17:18:39,059 factory Provider `faker.providers.lorem` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,059 factory Looking for locale `en_US` in provider `faker.providers.misc`.
+[DEBUG] 2026-04-03 17:18:39,060 factory Provider `faker.providers.misc` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,061 factory Looking for locale `en_US` in provider `faker.providers.passport`.
+[DEBUG] 2026-04-03 17:18:39,062 factory Provider `faker.providers.passport` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,065 factory Looking for locale `en_US` in provider `faker.providers.person`.
+[DEBUG] 2026-04-03 17:18:39,072 factory Provider `faker.providers.person` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,080 factory Looking for locale `en_US` in provider `faker.providers.phone_number`.
+[DEBUG] 2026-04-03 17:18:39,088 factory Provider `faker.providers.phone_number` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,090 factory Provider `faker.providers.profile` does not feature localization. Specified locale `en_US` is not used for this provider.
+[DEBUG] 2026-04-03 17:18:39,090 factory Provider `faker.providers.python` does not feature localization. Specified locale `en_US` is not used for this provider.
+[DEBUG] 2026-04-03 17:18:39,090 factory Provider `faker.providers.sbn` does not feature localization. Specified locale `en_US` is not used for this provider.
+[DEBUG] 2026-04-03 17:18:39,090 factory Looking for locale `en_US` in provider `faker.providers.ssn`.
+[DEBUG] 2026-04-03 17:18:39,095 factory Provider `faker.providers.ssn` has been localized to `en_US`.
+[DEBUG] 2026-04-03 17:18:39,097 factory Provider `faker.providers.user_agent` does not feature localization. Specified locale `en_US` is not used for this provider.
+Creating test database for alias 'default'...
+
+----------------------------- Captured log setup ------------------------------
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.address`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.address` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.automotive`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.automotive` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.bank`.
+DEBUG    faker.factory:factory.py:86 Specified locale `en_US` is not available for provider `faker.providers.bank`. Locale reset to `en_GB` for this provider.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.barcode`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.barcode` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.color`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.color` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.company`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.company` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.credit_card`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.credit_card` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.currency`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.currency` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.date_time`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.date_time` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:106 Provider `faker.providers.doi` does not feature localization. Specified locale `en_US` is not used for this provider.
+DEBUG    faker.factory:factory.py:106 Provider `faker.providers.emoji` does not feature localization. Specified locale `en_US` is not used for this provider.
+DEBUG    faker.factory:factory.py:106 Provider `faker.providers.file` does not feature localization. Specified locale `en_US` is not used for this provider.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.geo`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.geo` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.internet`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.internet` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.isbn`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.isbn` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.job`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.job` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.lorem`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.lorem` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.misc`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.misc` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.passport`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.passport` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.person`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.person` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.phone_number`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.phone_number` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:106 Provider `faker.providers.profile` does not feature localization. Specified locale `en_US` is not used for this provider.
+DEBUG    faker.factory:factory.py:106 Provider `faker.providers.python` does not feature localization. Specified locale `en_US` is not used for this provider.
+DEBUG    faker.factory:factory.py:106 Provider `faker.providers.sbn` does not feature localization. Specified locale `en_US` is not used for this provider.
+DEBUG    faker.factory:factory.py:76 Looking for locale `en_US` in provider `faker.providers.ssn`.
+DEBUG    faker.factory:factory.py:95 Provider `faker.providers.ssn` has been localized to `en_US`.
+DEBUG    faker.factory:factory.py:106 Provider `faker.providers.user_agent` does not feature localization. Specified locale `en_US` is not used for this provider.
+=========================== short test summary info ===========================
+ERROR apps/authentication/tests/test_views.py::AuthenticationTests::test_register_success
+============================== 1 error in 0.73s ===============================

@@ -1,0 +1,98 @@
+/* ── Wrapper ───────────────────────────────────────────── */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* ── Label Row ─────────────────────────────────────────── */
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.labelText {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.percentage {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  min-width: 36px;
+  text-align: right;
+}
+
+/* ── Track ─────────────────────────────────────────────── */
+.track {
+  width: 100%;
+  background: var(--bg-card-hover);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Height variants */
+.thin    { height: 4px;  }
+.default { height: 8px;  }
+.thick   { height: 14px; }
+
+/* ── Fill ──────────────────────────────────────────────── */
+.fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 1s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+}
+
+/* Color variants */
+.primary {
+  background: linear-gradient(90deg, var(--color-primary) 0%, #5B8FFF 100%);
+  box-shadow: 0 0 12px rgba(26, 110, 250, 0.4);
+}
+
+.secondary {
+  background: linear-gradient(90deg, var(--color-secondary) 0%, #00E5B0 100%);
+  box-shadow: 0 0 12px rgba(0, 200, 150, 0.35);
+}
+
+.accent {
+  background: linear-gradient(90deg, var(--color-accent) 0%, #A855F7 100%);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.4);
+}
+
+.warning {
+  background: linear-gradient(90deg, #D97706 0%, var(--color-warning) 100%);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+}
+
+.danger {
+  background: linear-gradient(90deg, #DC2626 0%, var(--color-danger) 100%);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.35);
+}
+
+/* ── Striped Variant ───────────────────────────────────── */
+@keyframes move-stripes {
+  from { background-position: 0 0; }
+  to   { background-position: 28px 0; }
+}
+
+.striped {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.1) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.1) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 28px 28px;
+  animation: move-stripes 1.2s linear infinite;
+}

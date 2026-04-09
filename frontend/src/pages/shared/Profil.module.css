@@ -1,0 +1,334 @@
+.heroSection {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-card);
+  overflow: hidden;
+  margin-bottom: var(--space-6);
+}
+
+.heroGradient {
+  height: 140px;
+  background: linear-gradient(
+    135deg,
+    rgba(26, 110, 250, 0.5) 0%,
+    rgba(5, 13, 26, 0.2) 100%
+  );
+}
+
+.profileHeader {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-6);
+  padding: 0 var(--space-8);
+  margin-top: -60px;
+  padding-bottom: var(--space-6);
+}
+
+.avatarContainer {
+  position: relative;
+  border-radius: 50%;
+  padding: 4px;
+  background: var(--bg-card);
+}
+
+.avatarImg {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+}
+
+.avatarEditWrapper {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: var(--color-primary);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 2px solid var(--bg-card);
+  transition: 0.2s;
+}
+
+.avatarEditWrapper:hover {
+  background: #165bce;
+}
+
+.profileMeta {
+  padding-bottom: var(--space-2);
+}
+
+.profileName {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0 0 4px 0;
+}
+
+.profileRole {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.badgesWrapper {
+  display: flex;
+  gap: 8px;
+}
+
+.kycBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--color-success);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.tabsContainer {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.tabBtn {
+  background: none;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 12px 16px;
+  cursor: pointer;
+  position: relative;
+}
+
+.activeTab {
+  color: var(--color-primary);
+}
+
+.activeTab::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-primary);
+}
+
+.infoCard {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-card);
+  padding: var(--space-8);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cardHeader h3 {
+  margin: 0;
+  font-family: var(--font-display);
+}
+
+.editBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px dashed var(--color-primary);
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.editBtn:hover {
+  background: rgba(26, 110, 250, 0.1);
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .infoGrid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.infoSubtitle {
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  letter-spacing: 0.05em;
+}
+
+.bioText {
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* Activity and Portfolio Sections */
+.activityList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.activityCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  transition: 0.2s;
+}
+
+.activityCard:hover {
+  background: var(--bg-secondary);
+  border-color: var(--color-primary);
+}
+
+.activityHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.activityTitle {
+  font-weight: bold;
+  color: var(--text-primary);
+  margin: 0;
+  font-size: 15px;
+}
+
+.activityDate {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.activityBody {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.activityBody p {
+  margin: 0;
+}
+
+/* Portfolio Table */
+.portfolioTable {
+  overflow-x: auto;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table thead {
+  background: var(--bg-secondary);
+  border-bottom: 2px solid var(--border-card);
+}
+
+.table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: bold;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+
+.table tbody tr:hover {
+  background: var(--bg-input);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.editInputArea {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-focus);
+  padding: 12px;
+  border-radius: var(--radius-md);
+  color: white;
+  resize: vertical;
+}
+
+.infoColSide {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.contactIcon {
+  color: var(--text-muted);
+}
+
+.linkText {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+.linkText:hover {
+  text-decoration: underline;
+}
+
+.emptyState {
+  padding: 60px;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  border: 1px dashed var(--border-default);
+}

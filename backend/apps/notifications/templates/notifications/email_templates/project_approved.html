@@ -1,0 +1,10 @@
+{% extends "notifications/email_templates/base_email.html" %}
+
+{% block content %}
+<h2 style="color: #ffffff; margin-top: 0;">Excellente nouvelle {{ user.first_name }} ! 🚀</h2>
+<p>Votre projet <strong>{{ project.title }}</strong> a été approuvé par notre équipe de modération. Il est désormais en ligne et prêt à recevoir des investissements.</p>
+<p>Partagez le lien avec votre communauté pour amorcer votre campagne.</p>
+<div style="text-align: center;">
+    <a href="{{ site_url }}/projets/{{ project.id }}" class="btn">Voir mon projet en ligne</a>
+</div>
+{% endblock %}

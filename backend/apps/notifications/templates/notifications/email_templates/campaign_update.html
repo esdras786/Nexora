@@ -1,0 +1,13 @@
+{% extends "notifications/email_templates/base_email.html" %}
+
+{% block content %}
+<h2 style="color: #ffffff; margin-top: 0;">Nouvelle mise à jour 📰</h2>
+<p>Le projet <strong>{{ project.title }}</strong> que vous avez soutenu a publié une nouvelle actualité.</p>
+<div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 8px; margin: 24px 0; border-left: 4px solid #1A6EFA;">
+    <h3 style="margin-top:0; color:#fff;">{{ update_title }}</h3>
+    <p style="margin-bottom:0; color:#cbd5e1;">{{ update_excerpt }}</p>
+</div>
+<div style="text-align: center;">
+    <a href="{{ site_url }}/projets/{{ project.id }}#updates" class="btn">Lire la suite</a>
+</div>
+{% endblock %}

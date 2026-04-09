@@ -1,0 +1,267 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: all var(--transition-base);
+}
+
+.header.scrolled {
+  border-bottom: 1px solid rgba(139, 158, 200, 0.08);
+  box-shadow: var(--shadow-sm);
+}
+
+.navContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.logoIcon {
+  color: var(--color-primary);
+}
+
+.desktopNav {
+  display: none;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.navLink {
+  color: var(--text-secondary);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: color var(--transition-short);
+}
+
+.navLink:hover {
+  color: var(--color-primary);
+}
+
+.desktopActions {
+  display: none;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.mobileToggle {
+  display: block;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: var(--space-1);
+}
+
+.mobileMenu {
+  overflow: hidden;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.mobileNavLinks {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) 0;
+}
+
+.mobileLink {
+  padding: var(--space-4) var(--space-6);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.mobileActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .desktopNav {
+    display: flex;
+  }
+  .desktopActions {
+    display: flex;
+  }
+  .mobileToggle {
+    display: none;
+  }
+  .mobileMenu {
+    display: none !important; /* Hide via CSS if window resized */
+  }
+}
+/* ── Ajouts à Navbar.module.css ──────────────────────────────────────────── */
+/* Copiez-collez ces règles à la FIN de votre fichier Navbar.module.css      */
+
+/* --- Bouton déclencheur (utilisateur connecté) --- */
+.userTrigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(139, 158, 200, 0.12);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+  transition: background var(--transition-short), border-color var(--transition-short);
+  color: var(--text-primary);
+}
+
+.userTrigger:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(139, 158, 200, 0.25);
+}
+
+/* --- Avatar initiale dans la navbar --- */
+.navAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--weight-bold);
+  font-size: var(--text-sm);
+  color: #fff;
+  border: 2px solid transparent;
+  flex-shrink: 0;
+}
+
+/* --- Textes à côté de l'avatar --- */
+.navUserInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.navUserName {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.navUserRole {
+  font-size: 11px;
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* --- Chevron animé --- */
+.chevron {
+  transition: transform 0.2s ease;
+  color: var(--text-muted);
+}
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* --- Dropdown menu --- */
+.userDropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 230px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  z-index: 200;
+}
+
+.dropdownHeader {
+  padding: var(--space-4) var(--space-5);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dropdownEmail {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin: 0 0 var(--space-2) 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdownRoleBadge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  padding: 2px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dropdownDivider {
+  height: 1px;
+  background: var(--border-default);
+  margin: var(--space-1) 0;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-5);
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition-short), color var(--transition-short);
+  text-align: left;
+}
+
+.dropdownItem:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.dropdownLogout {
+  color: var(--color-error, #ef4444);
+}
+
+.dropdownLogout:hover {
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--color-error, #ef4444);
+}
+
+/* --- Bloc infos utilisateur sur mobile --- */
+.mobileUserInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-2);
+}

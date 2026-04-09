@@ -1,0 +1,14 @@
+{% extends "notifications/email_templates/base_email.html" %}
+
+{% block content %}
+<h2 style="color: #ffffff; margin-top: 0;">Bonjour {{ user.first_name }},</h2>
+<p>Nous avons étudié votre projet <strong>{{ project.title }}</strong>. Malheureusement, en l'état actuel, il ne remplit pas tous les critères de notre plateforme et n'a pas pu être approuvé.</p>
+<div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); padding: 20px; border-radius: 8px; margin: 24px 0;">
+    <p style="margin: 0; color: #FCA5A5; font-weight: bold;">Motif du refus :</p>
+    <p style="margin: 8px 0 0 0; color: #FEE2E2;">{{ rejection_reason }}</p>
+</div>
+<p>Vous pouvez toujours corriger ces éléments et soumettre à nouveau votre dossier.</p>
+<div style="text-align: center;">
+    <a href="{{ site_url }}/mes-projets/{{ project.id }}/edit" class="btn">Corriger et re-soumettre</a>
+</div>
+{% endblock %}

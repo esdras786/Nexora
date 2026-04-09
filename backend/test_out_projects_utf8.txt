@@ -1,0 +1,44 @@
+﻿..FF.FF                                                                  [100%]
+================================== FAILURES ===================================
+________________ ProjectTests.test_create_project_investisseur ________________
+apps\projects\tests\test_views.py:39: in test_create_project_investisseur
+    self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+E   AssertionError: 400 != 403
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:38:22,204 log Bad Request: /api/v1/projects/
+__________________ ProjectTests.test_create_project_porteur ___________________
+apps\projects\tests\test_views.py:33: in test_create_project_porteur
+    self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+E   AssertionError: 400 != 201
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:38:25,711 log Bad Request: /api/v1/projects/
+_________________ ProjectTests.test_public_list_only_approved _________________
+apps\projects\tests\test_views.py:86: in test_public_list_only_approved
+    titles = [p['title'] for p in resp.data]
+              ^^^^^^^^^^
+E   TypeError: string indices must be integers, not 'str'
+__________________ ProjectTests.test_submit_project_complete __________________
+apps\projects\tests\test_views.py:49: in test_submit_project_complete
+    project_id = resp.data['id']
+                 ^^^^^^^^^^^^^^^
+E   KeyError: 'id'
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:38:34,488 log Bad Request: /api/v1/projects/
+============================== warnings summary ===============================
+apps/projects/tests/test_views.py::ProjectTests::test_admin_approve_project
+apps/projects/tests/test_views.py::ProjectTests::test_admin_reject_project
+apps/projects/tests/test_views.py::ProjectTests::test_create_project_investisseur
+apps/projects/tests/test_views.py::ProjectTests::test_create_project_porteur
+apps/projects/tests/test_views.py::ProjectTests::test_create_project_unauthenticated
+apps/projects/tests/test_views.py::ProjectTests::test_public_list_only_approved
+apps/projects/tests/test_views.py::ProjectTests::test_submit_project_complete
+  D:\Nexora\backend\venv\Lib\site-packages\django\core\handlers\base.py:61: UserWarning: No directory at: D:\Nexora\backend\staticfiles\
+    mw_instance = middleware(adapted_handler)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED apps/projects/tests/test_views.py::ProjectTests::test_create_project_investisseur
+FAILED apps/projects/tests/test_views.py::ProjectTests::test_create_project_porteur
+FAILED apps/projects/tests/test_views.py::ProjectTests::test_public_list_only_approved
+FAILED apps/projects/tests/test_views.py::ProjectTests::test_submit_project_complete
+4 failed, 3 passed, 7 warnings in 21.88s

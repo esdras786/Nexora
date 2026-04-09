@@ -1,0 +1,3 @@
+web: gunicorn nexora_backend.wsgi:application --bind 0.0.0.0:$PORT --workers 4 --timeout 120 --log-level info
+worker: celery -A nexora_backend worker --loglevel=info --concurrency=2
+release: python manage.py migrate --noinput

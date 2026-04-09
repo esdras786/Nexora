@@ -1,0 +1,487 @@
+.wrapper {
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+  padding-bottom: 120px;
+}
+
+.loaderContainer {
+  padding-top: 150px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* --- HEADER --- */
+.header {
+  position: relative;
+  padding-top: 80px; /* offset navbar */
+}
+
+.coverImageBg {
+  width: 100%;
+  height: 400px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.coverImageBg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, var(--bg-primary) 0%, transparent 100%);
+}
+
+.coverPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    var(--bg-secondary) 0%,
+    var(--color-primary-glow) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120px;
+  font-family: var(--font-display);
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.1);
+}
+
+.headerContent {
+  position: relative;
+  margin-top: -100px; /* Remonte sur l'image */
+  z-index: 2;
+  padding-bottom: var(--space-8);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 800;
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.shortDesc {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  max-width: 800px;
+  line-height: 1.6;
+}
+
+/* --- LAYOUT --- */
+.mainLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .mainLayout {
+    grid-template-columns: 65% 35%;
+  }
+}
+
+/* --- COLONNE GAUCHE --- */
+.mainCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.quickStatsRow {
+  display: flex;
+  gap: var(--space-4);
+  background: var(--bg-card);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-card);
+  flex-wrap: wrap;
+}
+
+.quickStatBox {
+  flex: 1;
+  min-width: 120px;
+}
+
+.qsLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-1);
+}
+
+.qsValue {
+  font-size: var(--text-xl);
+  font-family: var(--font-display);
+  font-weight: bold;
+}
+
+.progressSection {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.progressTop {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.raisedAmount {
+  font-size: var(--text-lg);
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.percentage {
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+/* Tabs */
+.tabsNav {
+  display: flex;
+  gap: var(--space-6);
+  border-bottom: 1px solid var(--border-default);
+  overflow-x: auto;
+}
+
+.tabBtn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: var(--space-3) 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+}
+
+.tabBtn.tabActive {
+  color: var(--color-primary);
+}
+
+.tabBtn.tabActive::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-primary);
+}
+
+.tabContent {
+  padding-top: var(--space-4);
+  min-height: 300px;
+}
+
+.richText {
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.richText h3 {
+  color: var(--text-primary);
+  margin: var(--space-6) 0 var(--space-3);
+  font-family: var(--font-display);
+}
+
+.richText p {
+  margin-bottom: var(--space-4);
+}
+
+.teamCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: var(--bg-card);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  max-width: 300px;
+}
+
+.teamAvatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 20px;
+  color: white;
+}
+
+.teamName {
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.teamRole {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* Updates */
+.updateCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-left: 4px solid var(--color-primary);
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+}
+
+.updateDate {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.updateTitle {
+  font-size: var(--text-lg);
+  margin: var(--space-2) 0;
+  color: var(--text-primary);
+}
+
+.updateBody {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* --- PANNEAU INVESTISSEMENT --- */
+.sideCol {
+  position: relative;
+}
+
+.investPanel {
+  position: sticky;
+  top: 100px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.investTitle {
+  font-size: var(--text-xl);
+  font-family: var(--font-display);
+  border-bottom: 1px solid var(--border-default);
+  padding-bottom: var(--space-4);
+  margin: 0;
+}
+
+.closedBadge {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--color-warning);
+  padding: 12px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-weight: bold;
+}
+
+.tiersContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.tierCard {
+  background: var(--bg-input);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.tierCard:hover {
+  background: var(--bg-card-hover);
+}
+
+.tierSelected {
+  border-color: var(--color-primary);
+  background: rgba(26, 110, 250, 0.05);
+}
+
+.tierHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.tierTitle {
+  font-weight: bold;
+}
+
+.tierAmount {
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.tierDesc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.tierSelectedMark {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: var(--space-3);
+}
+
+.customAmountGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.customAmountLabel {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.customAmountInput {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-input);
+  padding: 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  outline: none;
+}
+
+.customAmountInput:focus {
+  border-color: var(--color-primary);
+}
+
+.authPrompt {
+  text-align: center;
+  background: var(--bg-primary);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+.authPrompt p {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-3);
+}
+
+.secureNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.riskNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  line-height: 1.4;
+}
+
+/* Investment Validation & Summary */
+.amountError {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-danger);
+  font-size: 12px;
+  background: rgba(239, 68, 68, 0.1);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  margin-top: 8px;
+}
+
+.summaryPanel {
+  background: linear-gradient(
+    135deg,
+    rgba(26, 110, 250, 0.05) 0%,
+    rgba(26, 110, 250, 0.02) 100%
+  );
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.summaryTitle {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.summaryValue {
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.summaryTotal {
+  border-top: 1px solid var(--color-primary);
+  padding-top: var(--space-2);
+  color: var(--color-primary);
+  font-weight: bold;
+}
+
+.investAction {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Loading spinner */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

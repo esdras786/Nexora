@@ -1,0 +1,176 @@
+/* ═══════════════════════════════════════════════════════════
+   GestionProjets.module.css
+   ═══════════════════════════════════════════════════════════ */
+
+.headerArea {
+  margin-bottom: var(--space-6);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.tableResponsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  background: var(--bg-secondary);
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border-card);
+}
+
+.table td {
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-card);
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: background var(--transition-fast);
+}
+
+.table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.boldText {
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.mutedText {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.amount {
+  font-weight: var(--weight-medium);
+  font-family: var(--font-display);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.btnAction {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+  background: transparent;
+}
+
+.btnApprove {
+  color: var(--color-success);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.btnApprove:hover {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: var(--color-success);
+}
+
+.btnReject {
+  color: var(--color-danger);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.btnReject:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--color-danger);
+}
+
+.emptyState {
+  padding: var(--space-10);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.loading, .error {
+  padding: var(--space-10);
+  text-align: center;
+  font-size: var(--text-lg);
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+/* ── RESPONSIVE MOBILE ────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .table thead {
+    display: none; /* Cache l'en-tête */
+  }
+
+  .table tbody tr {
+    display: block;
+    padding: var(--space-4);
+    border: 1px solid var(--border-card);
+    margin-bottom: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+  }
+
+  .table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-2) 0;
+    border-bottom: 1px dashed var(--border-card);
+  }
+
+  .table tbody td:last-child {
+    border-bottom: none;
+    margin-top: var(--space-2);
+    justify-content: flex-end; /* actions à droite */
+  }
+
+  .table tbody td::before {
+    /* Label fictif généré pour le mobile */
+    content: attr(data-label);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-weight: var(--weight-bold);
+    text-transform: uppercase;
+  }
+}

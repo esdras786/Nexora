@@ -1,0 +1,685 @@
+﻿.FFF...FFFFFFFFF.FFFF............FFFFFFF                                 [100%]
+================================== FAILURES ===================================
+___________________ AuthenticationTests.test_login_success ____________________
+apps\authentication\tests\test_views.py:69: in test_login_success
+    self.assertEqual(response.status_code, status.HTTP_200_OK)
+E   AssertionError: 403 != 200
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:23:53,048 log Forbidden: /api/v1/auth/login/
+_______________ AuthenticationTests.test_login_unverified_email _______________
+apps\authentication\tests\test_views.py:89: in test_login_unverified_email
+    self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+E   AssertionError: 401 != 403
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:23:55,125 security_logger {"event": "LOGIN_FAILED", "email": "test@example.com", "ip": "127.0.0.1", "user_agent": "", "nb_attempts": 1}
+[WARNING] 2026-04-03 17:23:55,126 log Unauthorized: /api/v1/auth/login/
+------------------------------ Captured log call ------------------------------
+WARNING  security:security_logger.py:38 {"event": "LOGIN_FAILED", "email": "test@example.com", "ip": "127.0.0.1", "user_agent": "", "nb_attempts": 1}
+________________ AuthenticationTests.test_login_wrong_password ________________
+apps\authentication\tests\test_views.py:80: in test_login_wrong_password
+    self.assertIn('details', response.data)
+E   AssertionError: 'details' not found in {'error': True, 'message': 'Identifiants incorrects.'}
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:23:57,053 security_logger {"event": "LOGIN_FAILED", "email": "test@example.com", "ip": "127.0.0.1", "user_agent": "", "nb_attempts": 1}
+[WARNING] 2026-04-03 17:23:57,058 log Unauthorized: /api/v1/auth/login/
+------------------------------ Captured log call ------------------------------
+WARNING  security:security_logger.py:38 {"event": "LOGIN_FAILED", "email": "test@example.com", "ip": "127.0.0.1", "user_agent": "", "nb_attempts": 1}
+______________ ExportCSVTests.test_csv_contains_transaction_data ______________
+apps\investments\tests\test_csv_export.py:137: in test_csv_contains_transaction_data
+    self.assertIn('Projet CSV Test', content)
+E   AssertionError: 'Projet CSV Test' not found in '{"error":true,"message":"Non trouvÚ.","details":{"detail":"Non trouvÚ."},"status_code":404}'
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:24:02,714 log Not Found: /api/v1/investments/export-csv/
+_________________ ExportCSVTests.test_csv_empty_for_new_user __________________
+apps\investments\tests\test_csv_export.py:152: in test_csv_empty_for_new_user
+    self.assertEqual(response.status_code, status.HTTP_200_OK)
+E   AssertionError: 404 != 200
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:24:07,092 log Not Found: /api/v1/investments/export-csv/
+_____________ ExportCSVTests.test_csv_gateway_ref_na_when_missing _____________
+apps\investments\tests\test_csv_export.py:239: in test_csv_gateway_ref_na_when_missing
+    self.assertIn('N/A', content)
+E   AssertionError: 'N/A' not found in '{"error":true,"message":"Non trouvÚ.","details":{"detail":"Non trouvÚ."},"status_code":404}'
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:24:10,459 log Not Found: /api/v1/investments/export-csv/
+___________________ ExportCSVTests.test_csv_header_columns ____________________
+apps\investments\tests\test_csv_export.py:127: in test_csv_header_columns
+    self.assertIn('Date', header)
+E   AssertionError: 'Date' not found in ['{"error":true', 'message:"Non trouvÚ."', 'details:{"detail":"Non trouvÚ."}', 'status_code:404}']
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:24:13,633 log Not Found: /api/v1/investments/export-csv/
+_______________ ExportCSVTests.test_csv_isolation_between_users _______________
+apps\investments\tests\test_csv_export.py:187: in test_csv_isolation_between_users
+    self.assertIn('pi_test_csv_123', content)
+E   AssertionError: 'pi_test_csv_123' not found in '{"error":true,"message":"Non trouvÚ.","details":{"detail":"Non trouvÚ."},"status_code":404}'
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:24:17,950 log Not Found: /api/v1/investments/export-csv/
+________________ ExportCSVTests.test_csv_multiple_transactions ________________
+apps\investments\tests\test_csv_export.py:214: in test_csv_multiple_transactions
+    self.assertEqual(len(rows), 3)
+E   AssertionError: 1 != 3
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:24:22,693 log Not Found: /api/v1/investments/export-csv/
+__________________ ExportCSVTests.test_export_admin_success ___________________
+apps\investments\tests\test_csv_export.py:113: in test_export_admin_success
+    self.assertEqual(response.status_code, status.HTTP_200_OK)
+E   AssertionError: 404 != 200
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:24:25,814 log Not Found: /api/v1/investments/export-csv/
+_______________ ExportCSVTests.test_export_investisseur_success _______________
+apps\investments\tests\test_csv_export.py:103: in test_export_investisseur_success
+    self.assertEqual(response.status_code, status.HTTP_200_OK)
+E   AssertionError: 404 != 200
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:24:29,353 log Not Found: /api/v1/investments/export-csv/
+________________ ExportCSVTests.test_export_porteur_forbidden _________________
+apps\investments\tests\test_csv_export.py:96: in test_export_porteur_forbidden
+    self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+E   AssertionError: 404 != 403
+---------------------------- Captured stderr call -----------------------------
+[WARNING] 2026-04-03 17:24:32,473 log Not Found: /api/v1/investments/export-csv/
+___________ InvestmentTests.test_create_investment_expired_project ____________
+venv\Lib\site-packages\redis\connection.py:1003: in connect_check_health
+    sock = self._connect()
+           ^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\connection.py:1515: in _connect
+    raise err
+venv\Lib\site-packages\redis\connection.py:1499: in _connect
+    sock.connect(socket_address)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe
+
+During handling of the above exception, another exception occurred:
+apps\investments\tests\test_views.py:52: in test_create_investment_expired_project
+    response = self.client.post(self.invest_url, {
+venv\Lib\site-packages\rest_framework\test.py:283: in post
+    response = super().post(
+venv\Lib\site-packages\rest_framework\test.py:197: in post
+    return self.generic('POST', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\rest_framework\test.py:221: in generic
+    return super().generic(
+venv\Lib\site-packages\django\test\client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\rest_framework\test.py:273: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\rest_framework\test.py:225: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\test\client.py:1087: in request
+    self.check_exception(response)
+venv\Lib\site-packages\django\test\client.py:802: in check_exception
+    raise exc_value
+venv\Lib\site-packages\django\core\handlers\exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+apps\authentication\middleware.py:27: in __call__
+    requests = cache.get(cache_key, [])
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\core\cache\backends\redis.py:188: in get
+    return self._cache.get(key, default)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\core\cache\backends\redis.py:100: in get
+    value = client.get(key)
+            ^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\commands\core.py:2073: in get
+    return self.execute_command("GET", name, keys=[name])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\client.py:716: in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\client.py:722: in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\utils.py:236: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\connection.py:3041: in get_connection
+    connection.connect()
+venv\Lib\site-packages\redis\connection.py:976: in connect
+    self.retry.call_with_retry(
+venv\Lib\site-packages\redis\retry.py:132: in call_with_retry
+    raise error
+venv\Lib\site-packages\redis\retry.py:120: in call_with_retry
+    return do()
+           ^^^^
+venv\Lib\site-packages\redis\connection.py:977: in <lambda>
+    lambda: self.connect_check_health(
+venv\Lib\site-packages\redis\connection.py:1025: in connect_check_health
+    raise e
+E   redis.exceptions.ConnectionError: Error 10061 connecting to localhost:6379. Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe.
+---------------------------- Captured stderr call -----------------------------
+[ERROR] 2026-04-03 17:24:42,094 log Internal Server Error: /api/v1/investments/
+Traceback (most recent call last):
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1003, in connect_check_health
+    sock = self._connect()
+           ^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1515, in _connect
+    raise err
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1499, in _connect
+    sock.connect(socket_address)
+ConnectionRefusedError: [WinError 10061] Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Nexora\backend\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\apps\authentication\middleware.py", line 27, in __call__
+    requests = cache.get(cache_key, [])
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\django\core\cache\backends\redis.py", line 188, in get
+    return self._cache.get(key, default)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\django\core\cache\backends\redis.py", line 100, in get
+    value = client.get(key)
+            ^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\commands\core.py", line 2073, in get
+    return self.execute_command("GET", name, keys=[name])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\client.py", line 716, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\client.py", line 722, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\utils.py", line 236, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 3041, in get_connection
+    connection.connect()
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 976, in connect
+    self.retry.call_with_retry(
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\retry.py", line 132, in call_with_retry
+    raise error
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\retry.py", line 120, in call_with_retry
+    return do()
+           ^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 977, in <lambda>
+    lambda: self.connect_check_health(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1025, in connect_check_health
+    raise e
+redis.exceptions.ConnectionError: Error 10061 connecting to localhost:6379. Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe.
+_______________ InvestmentTests.test_create_investment_session ________________
+venv\Lib\site-packages\redis\connection.py:1003: in connect_check_health
+    sock = self._connect()
+           ^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\connection.py:1515: in _connect
+    raise err
+venv\Lib\site-packages\redis\connection.py:1499: in _connect
+    sock.connect(socket_address)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe
+
+During handling of the above exception, another exception occurred:
+apps\investments\tests\test_views.py:28: in test_create_investment_session
+    response = self.client.post(self.invest_url, {
+venv\Lib\site-packages\rest_framework\test.py:283: in post
+    response = super().post(
+venv\Lib\site-packages\rest_framework\test.py:197: in post
+    return self.generic('POST', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\rest_framework\test.py:221: in generic
+    return super().generic(
+venv\Lib\site-packages\django\test\client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\rest_framework\test.py:273: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\rest_framework\test.py:225: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\test\client.py:1087: in request
+    self.check_exception(response)
+venv\Lib\site-packages\django\test\client.py:802: in check_exception
+    raise exc_value
+venv\Lib\site-packages\django\core\handlers\exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+apps\authentication\middleware.py:27: in __call__
+    requests = cache.get(cache_key, [])
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\core\cache\backends\redis.py:188: in get
+    return self._cache.get(key, default)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\core\cache\backends\redis.py:100: in get
+    value = client.get(key)
+            ^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\commands\core.py:2073: in get
+    return self.execute_command("GET", name, keys=[name])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\client.py:716: in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\client.py:722: in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\utils.py:236: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\connection.py:3041: in get_connection
+    connection.connect()
+venv\Lib\site-packages\redis\connection.py:976: in connect
+    self.retry.call_with_retry(
+venv\Lib\site-packages\redis\retry.py:132: in call_with_retry
+    raise error
+venv\Lib\site-packages\redis\retry.py:120: in call_with_retry
+    return do()
+           ^^^^
+venv\Lib\site-packages\redis\connection.py:977: in <lambda>
+    lambda: self.connect_check_health(
+venv\Lib\site-packages\redis\connection.py:1025: in connect_check_health
+    raise e
+E   redis.exceptions.ConnectionError: Error 10061 connecting to localhost:6379. Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe.
+---------------------------- Captured stderr call -----------------------------
+[ERROR] 2026-04-03 17:24:49,057 log Internal Server Error: /api/v1/investments/
+Traceback (most recent call last):
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1003, in connect_check_health
+    sock = self._connect()
+           ^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1515, in _connect
+    raise err
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1499, in _connect
+    sock.connect(socket_address)
+ConnectionRefusedError: [WinError 10061] Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Nexora\backend\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\apps\authentication\middleware.py", line 27, in __call__
+    requests = cache.get(cache_key, [])
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\django\core\cache\backends\redis.py", line 188, in get
+    return self._cache.get(key, default)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\django\core\cache\backends\redis.py", line 100, in get
+    value = client.get(key)
+            ^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\commands\core.py", line 2073, in get
+    return self.execute_command("GET", name, keys=[name])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\client.py", line 716, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\client.py", line 722, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\utils.py", line 236, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 3041, in get_connection
+    connection.connect()
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 976, in connect
+    self.retry.call_with_retry(
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\retry.py", line 132, in call_with_retry
+    raise error
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\retry.py", line 120, in call_with_retry
+    return do()
+           ^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 977, in <lambda>
+    lambda: self.connect_check_health(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1025, in connect_check_health
+    raise e
+redis.exceptions.ConnectionError: Error 10061 connecting to localhost:6379. Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe.
+___________ InvestmentTests.test_create_investment_unauthenticated ____________
+venv\Lib\site-packages\redis\connection.py:1003: in connect_check_health
+    sock = self._connect()
+           ^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\connection.py:1515: in _connect
+    raise err
+venv\Lib\site-packages\redis\connection.py:1499: in _connect
+    sock.connect(socket_address)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe
+
+During handling of the above exception, another exception occurred:
+apps\investments\tests\test_views.py:41: in test_create_investment_unauthenticated
+    response = self.client.post(self.invest_url, {
+venv\Lib\site-packages\rest_framework\test.py:283: in post
+    response = super().post(
+venv\Lib\site-packages\rest_framework\test.py:197: in post
+    return self.generic('POST', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\rest_framework\test.py:221: in generic
+    return super().generic(
+venv\Lib\site-packages\django\test\client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\rest_framework\test.py:273: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\rest_framework\test.py:225: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\test\client.py:1087: in request
+    self.check_exception(response)
+venv\Lib\site-packages\django\test\client.py:802: in check_exception
+    raise exc_value
+venv\Lib\site-packages\django\core\handlers\exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+apps\authentication\middleware.py:27: in __call__
+    requests = cache.get(cache_key, [])
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\core\cache\backends\redis.py:188: in get
+    return self._cache.get(key, default)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\core\cache\backends\redis.py:100: in get
+    value = client.get(key)
+            ^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\commands\core.py:2073: in get
+    return self.execute_command("GET", name, keys=[name])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\client.py:716: in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\client.py:722: in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\utils.py:236: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\connection.py:3041: in get_connection
+    connection.connect()
+venv\Lib\site-packages\redis\connection.py:976: in connect
+    self.retry.call_with_retry(
+venv\Lib\site-packages\redis\retry.py:132: in call_with_retry
+    raise error
+venv\Lib\site-packages\redis\retry.py:120: in call_with_retry
+    return do()
+           ^^^^
+venv\Lib\site-packages\redis\connection.py:977: in <lambda>
+    lambda: self.connect_check_health(
+venv\Lib\site-packages\redis\connection.py:1025: in connect_check_health
+    raise e
+E   redis.exceptions.ConnectionError: Error 10061 connecting to localhost:6379. Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe.
+---------------------------- Captured stderr call -----------------------------
+[ERROR] 2026-04-03 17:24:55,716 log Internal Server Error: /api/v1/investments/
+Traceback (most recent call last):
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1003, in connect_check_health
+    sock = self._connect()
+           ^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1515, in _connect
+    raise err
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1499, in _connect
+    sock.connect(socket_address)
+ConnectionRefusedError: [WinError 10061] Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Nexora\backend\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\apps\authentication\middleware.py", line 27, in __call__
+    requests = cache.get(cache_key, [])
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\django\core\cache\backends\redis.py", line 188, in get
+    return self._cache.get(key, default)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\django\core\cache\backends\redis.py", line 100, in get
+    value = client.get(key)
+            ^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\commands\core.py", line 2073, in get
+    return self.execute_command("GET", name, keys=[name])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\client.py", line 716, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\client.py", line 722, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\utils.py", line 236, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 3041, in get_connection
+    connection.connect()
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 976, in connect
+    self.retry.call_with_retry(
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\retry.py", line 132, in call_with_retry
+    raise error
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\retry.py", line 120, in call_with_retry
+    return do()
+           ^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 977, in <lambda>
+    lambda: self.connect_check_health(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1025, in connect_check_health
+    raise e
+redis.exceptions.ConnectionError: Error 10061 connecting to localhost:6379. Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe.
+_______________ InvestmentTests.test_webhook_payment_confirmed ________________
+venv\Lib\site-packages\redis\connection.py:1003: in connect_check_health
+    sock = self._connect()
+           ^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\connection.py:1515: in _connect
+    raise err
+venv\Lib\site-packages\redis\connection.py:1499: in _connect
+    sock.connect(socket_address)
+E   ConnectionRefusedError: [WinError 10061] Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe
+
+During handling of the above exception, another exception occurred:
+apps\investments\tests\test_views.py:83: in test_webhook_payment_confirmed
+    resp = self.client.post('/api/v1/investments/webhook/stripe/', webhook_payload, format='json')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\rest_framework\test.py:283: in post
+    response = super().post(
+venv\Lib\site-packages\rest_framework\test.py:197: in post
+    return self.generic('POST', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\rest_framework\test.py:221: in generic
+    return super().generic(
+venv\Lib\site-packages\django\test\client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\rest_framework\test.py:273: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\rest_framework\test.py:225: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\test\client.py:1087: in request
+    self.check_exception(response)
+venv\Lib\site-packages\django\test\client.py:802: in check_exception
+    raise exc_value
+venv\Lib\site-packages\django\core\handlers\exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+apps\authentication\middleware.py:27: in __call__
+    requests = cache.get(cache_key, [])
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\core\cache\backends\redis.py:188: in get
+    return self._cache.get(key, default)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\core\cache\backends\redis.py:100: in get
+    value = client.get(key)
+            ^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\commands\core.py:2073: in get
+    return self.execute_command("GET", name, keys=[name])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\client.py:716: in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\client.py:722: in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\utils.py:236: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\redis\connection.py:3041: in get_connection
+    connection.connect()
+venv\Lib\site-packages\redis\connection.py:976: in connect
+    self.retry.call_with_retry(
+venv\Lib\site-packages\redis\retry.py:132: in call_with_retry
+    raise error
+venv\Lib\site-packages\redis\retry.py:120: in call_with_retry
+    return do()
+           ^^^^
+venv\Lib\site-packages\redis\connection.py:977: in <lambda>
+    lambda: self.connect_check_health(
+venv\Lib\site-packages\redis\connection.py:1025: in connect_check_health
+    raise e
+E   redis.exceptions.ConnectionError: Error 10061 connecting to localhost:6379. Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe.
+---------------------------- Captured stderr call -----------------------------
+[ERROR] 2026-04-03 17:25:03,055 log Internal Server Error: /api/v1/investments/webhook/stripe/
+Traceback (most recent call last):
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1003, in connect_check_health
+    sock = self._connect()
+           ^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1515, in _connect
+    raise err
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1499, in _connect
+    sock.connect(socket_address)
+ConnectionRefusedError: [WinError 10061] Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Nexora\backend\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\apps\authentication\middleware.py", line 27, in __call__
+    requests = cache.get(cache_key, [])
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\django\core\cache\backends\redis.py", line 188, in get
+    return self._cache.get(key, default)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\django\core\cache\backends\redis.py", line 100, in get
+    value = client.get(key)
+            ^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\commands\core.py", line 2073, in get
+    return self.execute_command("GET", name, keys=[name])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\client.py", line 716, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\client.py", line 722, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\utils.py", line 236, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 3041, in get_connection
+    connection.connect()
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 976, in connect
+    self.retry.call_with_retry(
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\retry.py", line 132, in call_with_retry
+    raise error
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\retry.py", line 120, in call_with_retry
+    return do()
+           ^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 977, in <lambda>
+    lambda: self.connect_check_health(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Nexora\backend\venv\Lib\site-packages\redis\connection.py", line 1025, in connect_check_health
+    raise e
+redis.exceptions.ConnectionError: Error 10061 connecting to localhost:6379. Aucune connexion nÆa pu Ûtre Útablie car lÆordinateur cible lÆa expressÚment refusÚe.
+___________________ ProjectTests.test_admin_approve_project ___________________
+apps\projects\tests\test_views.py:15: in setUp
+    self.list_url = reverse('project-list')
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\urls\base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\urls\resolvers.py:831: in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+E   django.urls.exceptions.NoReverseMatch: Reverse for 'project-list' not found. 'project-list' is not a valid view function or pattern name.
+___________________ ProjectTests.test_admin_reject_project ____________________
+apps\projects\tests\test_views.py:15: in setUp
+    self.list_url = reverse('project-list')
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\urls\base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\urls\resolvers.py:831: in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+E   django.urls.exceptions.NoReverseMatch: Reverse for 'project-list' not found. 'project-list' is not a valid view function or pattern name.
+________________ ProjectTests.test_create_project_investisseur ________________
+apps\projects\tests\test_views.py:15: in setUp
+    self.list_url = reverse('project-list')
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\urls\base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\urls\resolvers.py:831: in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+E   django.urls.exceptions.NoReverseMatch: Reverse for 'project-list' not found. 'project-list' is not a valid view function or pattern name.
+__________________ ProjectTests.test_create_project_porteur ___________________
+apps\projects\tests\test_views.py:15: in setUp
+    self.list_url = reverse('project-list')
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\urls\base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\urls\resolvers.py:831: in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+E   django.urls.exceptions.NoReverseMatch: Reverse for 'project-list' not found. 'project-list' is not a valid view function or pattern name.
+______________ ProjectTests.test_create_project_unauthenticated _______________
+apps\projects\tests\test_views.py:15: in setUp
+    self.list_url = reverse('project-list')
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\urls\base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\urls\resolvers.py:831: in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+E   django.urls.exceptions.NoReverseMatch: Reverse for 'project-list' not found. 'project-list' is not a valid view function or pattern name.
+_________________ ProjectTests.test_public_list_only_approved _________________
+apps\projects\tests\test_views.py:15: in setUp
+    self.list_url = reverse('project-list')
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\urls\base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\urls\resolvers.py:831: in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+E   django.urls.exceptions.NoReverseMatch: Reverse for 'project-list' not found. 'project-list' is not a valid view function or pattern name.
+__________________ ProjectTests.test_submit_project_complete __________________
+apps\projects\tests\test_views.py:15: in setUp
+    self.list_url = reverse('project-list')
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\urls\base.py:98: in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\urls\resolvers.py:831: in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+E   django.urls.exceptions.NoReverseMatch: Reverse for 'project-list' not found. 'project-list' is not a valid view function or pattern name.
+============================== warnings summary ===============================
+apps/authentication/tests/test_views.py: 7 warnings
+apps/investments/tests/test_csv_export.py: 10 warnings
+apps/investments/tests/test_views.py: 4 warnings
+apps/notifications/tests/test_notifications.py: 12 warnings
+  D:\Nexora\backend\venv\Lib\site-packages\django\core\handlers\base.py:61: UserWarning: No directory at: D:\Nexora\backend\staticfiles\
+    mw_instance = middleware(adapted_handler)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED apps/authentication/tests/test_views.py::AuthenticationTests::test_login_success
+FAILED apps/authentication/tests/test_views.py::AuthenticationTests::test_login_unverified_email
+FAILED apps/authentication/tests/test_views.py::AuthenticationTests::test_login_wrong_password
+FAILED apps/investments/tests/test_csv_export.py::ExportCSVTests::test_csv_contains_transaction_data
+FAILED apps/investments/tests/test_csv_export.py::ExportCSVTests::test_csv_empty_for_new_user
+FAILED apps/investments/tests/test_csv_export.py::ExportCSVTests::test_csv_gateway_ref_na_when_missing
+FAILED apps/investments/tests/test_csv_export.py::ExportCSVTests::test_csv_header_columns
+FAILED apps/investments/tests/test_csv_export.py::ExportCSVTests::test_csv_isolation_between_users
+FAILED apps/investments/tests/test_csv_export.py::ExportCSVTests::test_csv_multiple_transactions
+FAILED apps/investments/tests/test_csv_export.py::ExportCSVTests::test_export_admin_success
+FAILED apps/investments/tests/test_csv_export.py::ExportCSVTests::test_export_investisseur_success
+FAILED apps/investments/tests/test_csv_export.py::ExportCSVTests::test_export_porteur_forbidden
+FAILED apps/investments/tests/test_views.py::InvestmentTests::test_create_investment_expired_project
+FAILED apps/investments/tests/test_views.py::InvestmentTests::test_create_investment_session
+FAILED apps/investments/tests/test_views.py::InvestmentTests::test_create_investment_unauthenticated
+FAILED apps/investments/tests/test_views.py::InvestmentTests::test_webhook_payment_confirmed
+FAILED apps/projects/tests/test_views.py::ProjectTests::test_admin_approve_project
+FAILED apps/projects/tests/test_views.py::ProjectTests::test_admin_reject_project
+FAILED apps/projects/tests/test_views.py::ProjectTests::test_create_project_investisseur
+FAILED apps/projects/tests/test_views.py::ProjectTests::test_create_project_porteur
+FAILED apps/projects/tests/test_views.py::ProjectTests::test_create_project_unauthenticated
+FAILED apps/projects/tests/test_views.py::ProjectTests::test_public_list_only_approved
+FAILED apps/projects/tests/test_views.py::ProjectTests::test_submit_project_complete
+23 failed, 17 passed, 33 warnings in 122.88s (0:02:02)

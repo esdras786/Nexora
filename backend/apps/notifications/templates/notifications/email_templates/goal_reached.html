@@ -1,0 +1,10 @@
+{% extends "notifications/email_templates/base_email.html" %}
+
+{% block content %}
+<h2 style="color: #ffffff; margin-top: 0;">Objectif atteint ! 🎯</h2>
+<p>Félicitations ! Le projet <strong>{{ project.title }}</strong> a atteint les 100% de son objectif de financement ({{ project.target_amount }} €).</p>
+<p>Merci à tous les investisseurs qui ont rendu cela possible.</p>
+<div style="text-align: center;">
+    <a href="{{ site_url }}/projets/{{ project.id }}" class="btn">Voir la page de campagne</a>
+</div>
+{% endblock %}

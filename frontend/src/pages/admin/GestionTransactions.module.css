@@ -1,0 +1,213 @@
+/* ═══════════════════════════════════════════════════════════
+   GestionTransactions.module.css
+   ═══════════════════════════════════════════════════════════ */
+
+.headerArea {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+
+/* Filtres Pill */
+.filtersWrapper {
+  display: flex;
+  gap: var(--space-2);
+  background: var(--bg-card);
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-card);
+}
+
+.filterPill {
+  padding: var(--space-2) var(--space-4);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  letter-spacing: 0.05em;
+}
+
+.filterPill:hover {
+  color: var(--text-primary);
+}
+
+.filterPill.active {
+  background: var(--color-primary-glow);
+  color: var(--color-primary);
+}
+
+.exportBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.exportBtn:hover {
+  background: var(--color-primary-glow);
+  border-color: rgba(26, 110, 250, 0.4);
+  color: var(--color-primary);
+}
+
+/* ── TABLEAU ──────────────────────────────────────────────── */
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.tableResponsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  background: var(--bg-secondary);
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border-card);
+}
+
+.table td {
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-card);
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: background var(--transition-fast);
+}
+
+.table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.boldText {
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.mutedText {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.amount {
+  font-weight: var(--weight-bold);
+  font-family: var(--font-display);
+}
+
+/* Couleurs specifiques pour Type de Transaction */
+.typeInvestment {
+  background: rgba(26, 110, 250, 0.1);
+  color: #1A6EFA;
+  border: 1px solid rgba(26, 110, 250, 0.2);
+}
+
+.typeRefund {
+  background: rgba(245, 158, 11, 0.1);
+  color: #F59E0B;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.typeCommission {
+  background: rgba(124, 58, 237, 0.1);
+  color: #7C3AED;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+}
+
+.typePayout {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.emptyState {
+  padding: var(--space-10);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.loading, .error {
+  padding: var(--space-10);
+  text-align: center;
+  font-size: var(--text-lg);
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+/* ── RESPONSIVE MOBILE ────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .headerArea {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .filtersWrapper {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody tr {
+    display: block;
+    padding: var(--space-4);
+    border: 1px solid var(--border-card);
+    margin-bottom: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+  }
+
+  .table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-2) 0;
+    border-bottom: 1px dashed var(--border-card);
+  }
+
+  .table tbody td:last-child {
+    border-bottom: none;
+    margin-top: var(--space-2);
+  }
+}

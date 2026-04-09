@@ -1,0 +1,52 @@
+﻿
+> nexora-frontend@1.0.0 build
+> vite build
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32mÔ£ô[39m 2792 modules transformed.
+node.exe : [31mx[39m 
+Build failed in 6.24s
+Au caractère Ligne:1 : 1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (  
+  [31mx[39m Build fail   
+ ed in 6.24s:String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+[31merror during build:
+[31mCould not resolve "..
+/../../context/AuthContext
+" from "src/components/lay
+out/DashboardLayout.jsx"[
+31m
+file: [36mD:/Nexora/front
+end/src/components/layout/
+DashboardLayout.jsx[31m
+    at getRollupError (fil
+e:///D:/Nexora/frontend/no
+de_modules/rollup/dist/es/
+shared/parseAst.js:406:41)
+    at error (file:///D:/N
+exora/frontend/node_module
+s/rollup/dist/es/shared/pa
+rseAst.js:402:42)
+    at ModuleLoader.handle
+InvalidResolvedId (file://
+/D:/Nexora/frontend/node_m
+odules/rollup/dist/es/shar
+ed/node-entry.js:22106:24)
+    at file:///D:/Nexora/f
+rontend/node_modules/rollu
+p/dist/es/shared/node-entr
+y.js:22066:26[39m

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vérifiez votre email - Nexora</title>
+    <style>
+        body {
+            background-color: #050D1A;
+            color: #F0F4FF;
+            font-family: 'DM Sans', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: #0D1B30;
+            border-radius: 12px;
+            border: 1px solid rgba(139, 158, 200, 0.12);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1A6EFA;
+            font-family: 'Syne', Arial, sans-serif;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 24px;
+            color: #F0F4FF;
+            font-family: 'Syne', Arial, sans-serif;
+            margin-bottom: 15px;
+        }
+        p {
+            color: #8B9EC8;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #1A6EFA;
+            color: #FFFFFF;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(26, 110, 250, 0.3);
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #1558CC;
+        }
+        .footer {
+            margin-top: 40px;
+            font-size: 14px;
+            color: #4A5A7A;
+            text-align: center;
+        }
+        .link {
+            color: #1A6EFA;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div style="background-color: #050D1A; padding: 40px;">
+        <div class="container">
+            <div class="header">
+                <a href="#" class="logo">NEXORA</a>
+            </div>
+            <h1>Bienvenue, {{ first_name }} !</h1>
+            <p>Merci de rejoindre Nexora, la plateforme de crowdfunding dédiée aux projets africains et francophones. Pour finaliser la création de votre compte, veuillez vérifier votre adresse email en cliquant sur le bouton ci-dessous :</p>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="{{ verification_link }}" class="btn">Vérifier mon email</a>
+            </div>
+            
+            <p>Ou copiez et collez ce lien dans votre navigateur :<br>
+                <a href="{{ verification_link }}" class="link">{{ verification_link }}</a>
+            </p>
+            
+            <p>Si vous n'êtes pas à l'origine de cette inscription, veuillez simplement ignorer cet email.</p>
+            
+            <div class="footer">
+                <p>&copy; 2026 Nexora Platform. Tous droits réservés.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
